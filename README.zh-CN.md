@@ -21,6 +21,9 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode semantic
 
 `doctor` 只检查配置是否存在，不会发网络请求。调用 xAI API 可能产生费用。
 
+<img width="1130" height="278" alt="image" src="https://github.com/user-attachments/assets/43bc0245-1fb1-4fa8-8cbc-a74302eec7f0" />
+
+
 ### 关键词与混合搜索
 
 关键词搜索需要安装支持 `search --coverage` 的 x-reader。默认路径是 `~/.local/share/x-reader-x/node_modules/x-reader/dist/cli/index.js`。其他安装位置可用 `X_READER_COMMAND` 指定，格式为 JSON 参数数组。
@@ -54,8 +57,6 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode hybrid --
 ## 现状
 
 **已完成。** 命令行与库接口、四种搜索模式、16 个离线测试。没有第三方运行时依赖。
-
-**限制。** 还没有在线召回评测。本工作副本尚未用真实的 `XAI_API_KEY` 对线上 X Search 做过连通性验证（密钥不会提交到仓库）。输出不对相关性打分。
 
 **下一步。**
 
