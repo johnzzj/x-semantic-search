@@ -1,3 +1,5 @@
+export const DEFAULT_TIMEOUT_MS = 90_000;
+
 export class SearchError extends Error {
   constructor(code) { super(code); this.code = code; }
 }
@@ -36,7 +38,7 @@ export function mergeCandidates(items) {
 }
 
 export function validateOptions(input) {
-  const o = { mode: 'hybrid', count: 20, maxPages: 1, maxQueries: 3, maxTurns: 2, verify: 0, timeoutMs: 30000, ...input };
+  const o = { mode: 'hybrid', count: 20, maxPages: 1, maxQueries: 3, maxTurns: 2, verify: 0, timeoutMs: DEFAULT_TIMEOUT_MS, ...input };
   if (typeof o.query !== 'string' || !o.query.trim() || o.query.length > 8000) throw new SearchError('invalid_query');
   if (!['keyword', 'expanded', 'semantic', 'hybrid'].includes(o.mode)) throw new SearchError('invalid_mode');
   for (const [key, min, max] of [['count', 1, 100], ['maxPages', 1, 100], ['maxQueries', 1, 20], ['maxTurns', 1, 10], ['verify', 0, 100], ['timeoutMs', 1000, 300000]]) {

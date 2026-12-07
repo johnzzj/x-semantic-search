@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util';
 import { access } from 'node:fs/promises';
 import { search } from './search.mjs';
 import { readerCommand } from './reader.mjs';
-import { SearchError } from './model.mjs';
+import { DEFAULT_TIMEOUT_MS, SearchError } from './model.mjs';
 
 const help = `x-semantic-search — general public-source research on X
 
@@ -18,7 +18,7 @@ node src/cli.mjs search "自然语言问题" [options]
 --verify N         read up to N citation-only posts (default 0)
 --from YYYY-MM-DD  inclusive UTC date
 --to YYYY-MM-DD    exclusive UTC date
---timeout-ms N    per request (default 30000)
+--timeout-ms N    per request (default ${DEFAULT_TIMEOUT_MS})
 
 JSON is written to stdout; no files are saved automatically.
 expanded/semantic/hybrid require XAI_API_KEY and XAI_MODEL.
