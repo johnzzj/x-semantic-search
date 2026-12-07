@@ -1,0 +1,17 @@
+# Dependencies and local env (keep the example)
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Personal research, run output, and local notes — do not publish
+results/
+reports/
+/local/
+/task_plan.md
+/findings.md
+/progress.md
+
+# Local tooling artifacts
+graphify-out/
+.DS_Store
