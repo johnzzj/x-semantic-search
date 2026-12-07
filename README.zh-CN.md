@@ -21,10 +21,15 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode semantic
 
 `doctor` 只检查配置是否存在，不会发网络请求。调用 xAI API 可能产生费用。
 
-<img width="1130" height="278" alt="image" src="https://github.com/user-attachments/assets/43bc0245-1fb1-4fa8-8cbc-a74302eec7f0" />
+## 示例运行
 
+这是一次针对 `open source astronomy`、调用 xAI X Search 的线上 `semantic` 运行：
 
-### 关键词与混合搜索
+![一次线上 semantic 搜索 open source astronomy 的终端输出，JSON 结果中引用了 GitHub 相关帖子](docs/assets/semantic-run.png)
+
+这次运行里的条目是 `citation_only`，`text` 为 `null`；加上 `--verify N` 才会去读取原文。输出末尾包含 xAI 的 `server_side_tool_usage_details`（`x_search_calls`、`x_posts_fetched`）。
+
+## 关键词与混合搜索
 
 关键词搜索需要安装支持 `search --coverage` 的 x-reader。默认路径是 `~/.local/share/x-reader-x/node_modules/x-reader/dist/cli/index.js`。其他安装位置可用 `X_READER_COMMAND` 指定，格式为 JSON 参数数组。
 
@@ -56,13 +61,14 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode hybrid --
 
 ## 现状
 
-**已完成。** 命令行与库接口、四种搜索模式、16 个离线测试。没有第三方运行时依赖。
+**已完成。** 命令行与库接口、四种搜索模式、16 个离线测试。没有第三方运行时依赖。已用线上 xAI X Search 完成一次 `semantic` 运行验证。
+
+**限制。** 还没有在线召回评测。输出不对相关性打分。
 
 **下一步。**
 
-1. 用小预算对 `semantic` 模式做一次线上验证：确认引用解析、实际工具名称和 usage。
-2. 冻结一小批带标注的问题，比较 `keyword`、`expanded`、`semantic` 和 `hybrid`（已知集合召回、各路独有来源）。
-3. 增加独立的证据判断层，根据原文标记支持、反证或未知，不以模型摘要代替证据。
+1. 冻结一小批带标注的问题，比较 `keyword`、`expanded`、`semantic` 和 `hybrid`（已知集合召回、各路独有来源）。
+2. 增加独立的证据判断层，根据原文标记支持、反证或未知，不以模型摘要代替证据。
 
 实现说明见 [设计文档](docs/design.md)。
 
@@ -78,3 +84,7 @@ const { status, items } = await search({
 ```
 
 运行 `npm test` 可执行全部 16 个离线测试。
+
+## 许可证
+
+采用 MIT 许可证，见 [LICENSE](LICENSE)。

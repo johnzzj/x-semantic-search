@@ -1,6 +1,7 @@
 {
   "name": "x-semantic-search",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "description": "Natural-language discovery on X with traceable sources and independent reader adapters",

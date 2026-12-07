@@ -21,10 +21,15 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode semantic
 
 `doctor` only checks that configuration is present; it makes no network requests. xAI API calls may incur charges.
 
-<img width="1130" height="278" alt="image" src="https://github.com/user-attachments/assets/d4be26a7-d7b2-4eed-afc6-72d4acb89bd4" />
+## Example run
 
+This is a live `semantic` run against xAI X Search for `open source astronomy`:
 
-### Keyword and hybrid search
+![Terminal output of a live semantic search for open source astronomy, showing JSON items that cite GitHub posts](docs/assets/semantic-run.png)
+
+Items in this run are `citation_only` with `text: null` until `--verify N` reads the source text. The end of the output includes xAI's `server_side_tool_usage_details` (`x_search_calls`, `x_posts_fetched`).
+
+## Keyword and hybrid search
 
 Keyword search needs an x-reader install that supports `search --coverage`. The default path is `~/.local/share/x-reader-x/node_modules/x-reader/dist/cli/index.js`. For a different install, set `X_READER_COMMAND` to a JSON array of the command and its arguments.
 
@@ -56,14 +61,14 @@ Results appear in discovery order; relevance is left for you to judge. The CLI w
 
 ## Status
 
-**Now.** CLI and library, four search modes, and 16 offline tests. No third-party runtime dependencies.
+**Now.** CLI and library, four search modes, and 16 offline tests. No third-party runtime dependencies. A live `semantic` run against xAI X Search has been verified.
 
+**Limits.** There is no online recall evaluation yet. The output does not score relevance.
 
 **Next.**
 
-1. Run a small-budget live smoke test of `semantic` mode: confirm citation parsing, observed tool names, and usage.
-2. Freeze a small labeled question set and compare `keyword`, `expanded`, `semantic`, and `hybrid` (known-set recall and unique sources).
-3. Add an independent evidence layer that can mark support, contradiction, or unknown from source text, without treating the model summary as evidence.
+1. Freeze a small labeled question set and compare `keyword`, `expanded`, `semantic`, and `hybrid` (known-set recall and unique sources).
+2. Add an independent evidence layer that can mark support, contradiction, or unknown from source text, without treating the model summary as evidence.
 
 Implementation notes are in the [design document (Chinese)](docs/design.md).
 
@@ -79,3 +84,7 @@ const { status, items } = await search({
 ```
 
 Run `npm test` for the 16 offline tests.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
