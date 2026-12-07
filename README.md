@@ -21,6 +21,9 @@ node --env-file=.env src/cli.mjs search 'open source astronomy' --mode semantic
 
 `doctor` only checks that configuration is present; it makes no network requests. xAI API calls may incur charges.
 
+<img width="1130" height="278" alt="image" src="https://github.com/user-attachments/assets/d4be26a7-d7b2-4eed-afc6-72d4acb89bd4" />
+
+
 ### Keyword and hybrid search
 
 Keyword search needs an x-reader install that supports `search --coverage`. The default path is `~/.local/share/x-reader-x/node_modules/x-reader/dist/cli/index.js`. For a different install, set `X_READER_COMMAND` to a JSON array of the command and its arguments.
@@ -55,7 +58,6 @@ Results appear in discovery order; relevance is left for you to judge. The CLI w
 
 **Now.** CLI and library, four search modes, and 16 offline tests. No third-party runtime dependencies.
 
-**Limits.** There is no online recall evaluation yet. Live X Search has not been smoke-tested in this checkout with a real `XAI_API_KEY` (keys are not committed). The output does not score relevance.
 
 **Next.**
 
